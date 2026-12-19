@@ -1,18 +1,18 @@
 {
-    "version": "0.2.7",
+    "version": "0.3.0",
     "description": "Native terminal emulator with SSH, SFTP, Git, and monitoring",
     "homepage": "https://github.com/YoisakiKnd/congminal",
     "license": {
         "identifier": "GPL-3.0-only",
-        "url": "https://github.com/YoisakiKnd/congminal/blob/v0.2.7/LICENSE"
+        "url": "https://github.com/YoisakiKnd/congminal/blob/v0.3.0/LICENSE"
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/YoisakiKnd/congminal/releases/download/v0.2.7/congminal-0.2.7-windows-x86_64.zip",
-            "hash": "066aada9840f362e2fdbe47d58d8a621b8de760f78d1030b6560c21eed6958ac"
+            "url": "https://github.com/YoisakiKnd/congminal/releases/download/v0.3.0/congminal-0.3.0-windows-x86_64.zip",
+            "hash": "83a2e7ec0d631ec89708912533e9dcb3188c0b56fc266b81b82a42ddf46161ad"
         }
     },
-    "extract_dir": "congminal-0.2.7-windows-x86_64",
+    "extract_dir": "congminal-0.3.0-windows-x86_64",
     "bin": "congminal.exe",
     "shortcuts": [
         [
