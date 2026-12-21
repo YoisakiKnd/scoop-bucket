@@ -1,12 +1,12 @@
 {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "Lightweight Telegram terminal client with inline media and mouse controls",
     "homepage": "https://github.com/YoisakiKnd/teleaf",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/YoisakiKnd/teleaf/releases/download/v0.4.0/teleaf-0.4.0-windows-x86_64.zip",
-            "hash": "6ebf63ad6bd7e10e2b305e8e416a06327783bd60d2dfebb7ea4d1bf787dad7ef"
+            "url": "https://github.com/YoisakiKnd/teleaf/releases/download/v0.4.1/teleaf-0.4.1-windows-x86_64.zip",
+            "hash": "9aa14ff8e18b5c73c379ba77d0ad25f3d3ca4fc215565d196bf9d5f632a0a202"
         }
     },
     "bin": "teleaf.exe",
