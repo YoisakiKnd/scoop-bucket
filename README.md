@@ -1,6 +1,6 @@
 # Yoisaki Scoop bucket
 
-Scoop manifests for [Teleaf](https://github.com/YoisakiKnd/teleaf), [NakuruMusic](https://github.com/YoisakiKnd/NakuruMusic), [NotionQuill](https://github.com/YoisakiKnd/NotionQuill), and [congminal](https://github.com/YoisakiKnd/congminal). Application binaries are hosted in each project's GitHub Releases.
+Scoop manifests for [Teleaf](https://github.com/YoisakiKnd/teleaf), [NakuruMusic](https://github.com/YoisakiKnd/NakuruMusic), [NotionQuill](https://github.com/YoisakiKnd/NotionQuill), [congminal](https://github.com/YoisakiKnd/congminal), and [DMMGameBrowser](https://github.com/YoisakiKnd/DMMGameBrowser). Application binaries are hosted in each project's GitHub Releases.
 
 ## NakuruMusic
 
@@ -89,3 +89,14 @@ congminal --version
 Windows x86_64, Windows 10 1809+. The manifest extracts the versioned release directory, creates a command shim and Start Menu shortcut, and keeps `congminal-ssh-helper.exe` beside the main executable. No Rust toolchain or extra runtime package is installed. SSH requires a separately available system client; SFTP needs OpenSSH 8.7+ with askpass support. User configuration remains in `%APPDATA%\congminal`, outside Scoop's version directories.
 
 `checkver` follows stable GitHub Releases. `autoupdate` updates both the archive URL and extraction directory and reads the hash from that archive's `.sha256` asset. The **Sync congminal release** workflow applies the same update hourly (or when run manually) without a personal access token: it rewrites only the version, archive URL, hash, extraction directory and license link, after the `.zip.sha256` file and the GitHub asset digest agree. Prereleases, older versions and a changed checksum for an already published version are rejected and leave the previous manifest intact. After an update it starts the **Test congminal manifest** workflow, which performs a real Scoop install, checks the main executable and helper, tests the command shim and checksum, and uninstalls it. congminal uses GPL-3.0-only; its third-party font retains SIL OFL 1.1.
+
+## DMMGameBrowser
+
+[DMMGameBrowser](https://github.com/YoisakiKnd/DMMGameBrowser) is a low-memory, portable, multi-tab desktop browser for DMM & FANZA web games (C++20 core + CEF 158 with built-in H.264/AAC codecs, built-in split proxy, shell stripping, and E2E encrypted cookie sync).
+
+```powershell
+scoop bucket add yoisaki https://github.com/YoisakiKnd/scoop-bucket
+scoop install yoisaki/dmmgamebrowser
+```
+
+The manifest persists `data/` automatically across `scoop update` so all SQLite game entries, isolated profiles, cookies, IndexedDB caches, and screenshots stay portable with zero `AppData` clutter.
