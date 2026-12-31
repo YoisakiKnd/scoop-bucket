@@ -20,16 +20,27 @@ scoop install mpv
 
 The `nakuru-music.json` manifest includes Scoop version checking and update metadata. Each published version must use the verified release hash.
 
-## Teleaf
+## Teleaf (`teleaf` & `teleaf-tui`)
 
-Lightweight Scoop metadata for [Teleaf](https://github.com/YoisakiKnd/teleaf), a Telegram terminal client. Application binaries and source code live in the main project; this repository contains only the manifest, documentation and its update workflow.
+Scoop metadata for [Teleaf](https://github.com/YoisakiKnd/teleaf). Starting with `v0.5.0`, Teleaf is published as two separate Scoop packages sharing the same local account directory (`tg-tui`):
+
+- **`teleaf`** (`bucket/teleaf.json`): Native Windows desktop GUI client (`teleaf.exe` + Start Menu shortcut `Teleaf`), featuring native high-DPI rendering, built-in animated sticker decoders (GIF / APNG / WebP / TGS / WebM), continuous audio bar, profile/group management, folder rule editor, privacy & security center, local PBKDF2 passcode lock, and up to 4 hot-switched accounts.
+- **`teleaf-tui`** (`bucket/teleaf-tui.json`): Standalone terminal TUI client (`teleaf-tui.exe`), zero GUI dependencies, designed for keyboard-driven terminal workflows, Sixel/Kitty/iTerm2/character inline media, and WinRT/OSC notifications.
+
+Application binaries and source code live in the main project; this repository contains only the manifests, documentation and update workflow.
 
 ## Install
 
 ```powershell
 scoop bucket add teleaf https://github.com/YoisakiKnd/scoop-bucket
+
+# Native desktop GUI client (teleaf.exe + Start Menu shortcut)
 scoop install teleaf/teleaf
 teleaf --check
+
+# Standalone terminal TUI client (teleaf-tui.exe)
+scoop install teleaf/teleaf-tui
+teleaf-tui --check
 ```
 
 ## Update
@@ -37,6 +48,7 @@ teleaf --check
 ```powershell
 scoop update
 scoop update teleaf
+scoop update teleaf-tui
 ```
 
 If you previously added the main `YoisakiKnd/teleaf` repository as the `teleaf` bucket, switch its URL without uninstalling the app:
@@ -51,7 +63,7 @@ Removing a bucket does not remove installed applications or Telegram account dat
 
 ## Automatic manifest updates
 
-The **Sync Teleaf release** workflow checks the main project's latest stable GitHub Release hourly. It verifies the Windows archive URL and SHA-256 against `SHA256SUMS` and the GitHub asset digest, then commits the published `teleaf.json` if changed. Prereleases are excluded. No personal access token is required: the workflow writes only to this repository with its own `GITHUB_TOKEN`.
+The **Sync Teleaf release** workflow checks the main project's latest stable GitHub Release hourly. It verifies both Windows archive URLs (`teleaf-<version>-windows-x86_64.zip` and `teleaf-tui-<version>-windows-x86_64.zip`) and SHA-256 digests against `SHA256SUMS` and the GitHub asset digests, then commits `bucket/teleaf.json` and `bucket/teleaf-tui.json` if changed. Prereleases are excluded. No personal access token is required: the workflow writes only to this repository with its own `GITHUB_TOKEN`.
 
 GitHub may delay scheduled runs or disable schedules for inactive repositories. Maintainers can enable and manually run the workflow from **Actions → Sync Teleaf release → Run workflow** after a new release.
 
