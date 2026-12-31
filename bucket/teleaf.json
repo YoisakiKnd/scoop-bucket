@@ -1,12 +1,12 @@
 {
-    "version": "0.5.0",
+    "version": "0.5.1",
     "description": "Lightweight native Telegram desktop client",
     "homepage": "https://github.com/YoisakiKnd/teleaf",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-0.5.0-windows-x86_64.zip",
-            "hash": "519368e07a480583d8ad6ae772cd24d13a660e8c34a0ac4e96d8b09be2d83ecb"
+            "url": "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-0.5.1-windows-x86_64.zip",
+            "hash": "e957e7ae93fd703247e64f373efd30e5cfefcdfcafa1733a3aa25e897a936016"
         }
     },
     "bin": "teleaf.exe",
